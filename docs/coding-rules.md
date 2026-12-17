@@ -171,6 +171,18 @@ TanStack Query 도입 시 layer 가 `Component → Hook → Query/Mutation → A
 
 IPC mock 패턴 (vi.mock, mock helper 구성, hook 테스트 등) 상세는 `docs/optional/server-state.md §4`.
 
+### Rust 테스트 배치
+
+| 대상                                                        | 위치                                                 |
+| :---------------------------------------------------------- | :--------------------------------------------------- |
+| 순수 함수·service 로직·직렬화 계약(serde 키·필드 생략)      | 해당 모듈 안 `#[cfg(test)] mod tests` (기본)         |
+| 여러 feature 결합 시나리오, crate public API 로만 보는 회귀 | `src-tauri/tests/integration/<대상>_tests.rs` (통합) |
+
+- 같은 시나리오를 단위·통합 양쪽에 중복 작성하지 않는다.
+- 통합 테스트는 **바이너리 하나**로 둔다. Cargo 는 `tests/` 직하 `*.rs` 를 파일마다 별도 바이너리로 링크하므로(파일마다 Tauri 전체 링크), `tests/integration/main.rs` 에 `mod <대상>_tests;` 로 등록하고 `tests/` 직하에 파일을 두지 않는다. 공용 fixture 는 `tests/integration/common/mod.rs`.
+- 통합 테스트 도입 비용: `src/lib.rs` 의 `mod features; mod shared;` 를 필요한 범위만 `pub` 으로 열어야 하고, `tests/` 가 생기면 cargo 가 bin target 과 lib 정상 빌드(`cdylib`·`staticlib` 링크)를 함께 수행해 `cargo test` 가 무거워진다. 단위 테스트로 충분하면 통합 테스트를 만들지 않는다.
+- `src-tauri/Cargo.toml` 은 링크 횟수를 줄이려 `[[bin]] test = false`(`main.rs` 는 진입점뿐)와 `[lib] doctest = false` 를 둔다. doc comment 예제를 doctest 로 돌리려면 `doctest = false` 를 제거한다.
+
 실행 명령은 [`AGENTS.md` §검증 명령](../AGENTS.md#검증-명령) 을 따른다.
 
 ---

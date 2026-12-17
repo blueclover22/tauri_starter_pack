@@ -10,6 +10,14 @@ rust-version = "1.92"
 [lib]
 name = "app_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
+# doctest 는 lib 정상 빌드(cdylib·staticlib 링크 포함)를 유발한다. doctest 를 쓰려면 제거한다.
+doctest = false
+
+# main.rs 는 진입점뿐이라 test harness 를 링크하지 않는다 (docs/coding-rules.md §14).
+[[bin]]
+name = "tauri-starter-pack"
+path = "src/main.rs"
+test = false
 
 [build-dependencies]
 tauri-build = { version = "2", features = [] }
@@ -30,3 +38,7 @@ unwrap_used = "deny"
 [features]
 # 기본 빌드 시 사용. tauri dev/build 가 자동 설정한다.
 default = []
+
+# 테스트 빌드는 panic backtrace 에 필요한 줄 정보만 남겨 링크 입력을 줄인다.
+[profile.test]
+debug = "line-tables-only"
