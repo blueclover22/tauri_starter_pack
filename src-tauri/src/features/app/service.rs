@@ -40,6 +40,17 @@ mod tests {
     }
 
     #[test]
+    fn ping_accepts_multibyte_note_at_max_len() {
+        // 길이는 바이트가 아닌 문자 수 기준이다.
+        let note = "가".repeat(MAX_NOTE_LEN);
+        let info = ping(&PingRequest {
+            note: Some(note.clone()),
+        })
+        .unwrap();
+        assert_eq!(info.echoed_note, Some(note));
+    }
+
+    #[test]
     fn ping_rejects_too_long_note() {
         let long = "a".repeat(MAX_NOTE_LEN + 1);
         let err = ping(&PingRequest { note: Some(long) }).unwrap_err();

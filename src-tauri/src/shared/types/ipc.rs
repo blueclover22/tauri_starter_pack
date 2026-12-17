@@ -40,3 +40,29 @@ impl<T: Serialize> IpcResult<T> {
         }
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    #[test]
+    fn ok_serializes_without_error_key() {
+        let value = serde_json::to_value(IpcResult::ok(json!({ "x": 1 }))).unwrap();
+        assert_eq!(value, json!({ "success": true, "data": { "x": 1 } }));
+    }
+
+    #[test]
+    fn err_serializes_without_data_key() {
+        let value =
+            serde_json::to_value(IpcResult::<serde_json::Value>::err("ERROR_X", "실패", true))
+                .unwrap();
+        assert_eq!(
+            value,
+            json!({
+                "success": false,
+                "error": { "code": "ERROR_X", "message": "실패", "retryable": true }
+            })
+        );
+    }
+}

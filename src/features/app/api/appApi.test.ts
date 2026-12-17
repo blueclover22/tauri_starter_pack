@@ -56,10 +56,10 @@ describe("appApi.ping", () => {
     });
   });
 
-  it("message 가 문자열이 아니면 validation error 로 승격한다", async () => {
+  it("data 가 null 이면 validation error 로 승격한다", async () => {
     mockInvoke.mockResolvedValueOnce({
       success: true,
-      data: { message: 123 },
+      data: null,
     });
 
     await expect(appApi.ping()).rejects.toMatchObject({

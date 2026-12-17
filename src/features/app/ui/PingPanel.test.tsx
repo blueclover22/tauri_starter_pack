@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { PingPanel } from "./PingPanel";
 import { usePing } from "../model/usePing";
 
@@ -49,5 +49,20 @@ describe("PingPanel", () => {
     render(<PingPanel />);
 
     expect(screen.getByTestId("ping-error")).toHaveTextContent("연결에 실패했습니다.");
+  });
+
+  it("버튼 클릭 시 입력값을 넘기고, 빈 입력이면 undefined 를 넘긴다", () => {
+    const ping = vi.fn();
+    mockedUsePing.mockReturnValue({ data: null, isLoading: false, error: null, ping });
+
+    render(<PingPanel />);
+    const button = screen.getByTestId("ping-button");
+
+    fireEvent.click(button);
+    expect(ping).toHaveBeenLastCalledWith(undefined);
+
+    fireEvent.change(screen.getByTestId("ping-note-input"), { target: { value: "hi" } });
+    fireEvent.click(button);
+    expect(ping).toHaveBeenLastCalledWith("hi");
   });
 });
