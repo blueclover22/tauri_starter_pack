@@ -14,6 +14,7 @@ Tauri v2 + React + TypeScript + Tailwind v4 기반 데스크톱·모바일 앱 �
    - `src-tauri/tauri.conf.json` — `productName`, `identifier`(번들 ID, 역-도메인 형식), `app.windows[].title`
    - `package.json` — `name`
    - `src-tauri/Cargo.toml` — `[package].name` (단, `[lib].name = "app_lib"` 는 `main.rs` 가 참조하므로 유지)
+   - `src-tauri/tauri.e2e.conf.json` — `identifier` 를 위 identifier + `.e2e` 로 (실제 앱 확인용 데이터 분리, `docs/e2e.md`)
 4. 만들려는 내용을 `.claude/design/init.md` 에 자유롭게 작성한다 (작성 예시: `.claude/design/example/ex_init.md`).
 5. 구현이 참고할 자료(이미지·API 명세·기존 코드 일부 등)가 있으면 `.claude/reference/` 하위에 둔다.
 6. AI 에이전트에게 "구현 시작" 을 지시하면 `AGENTS.md` 의 구동 순서에 따라 설계서 작성 → 구현이 진행된다.
@@ -30,6 +31,7 @@ Tauri v2 + React + TypeScript + Tailwind v4 기반 데스크톱·모바일 앱 �
 | `docs/tauri-guide.md`                    | IPC wrapper·command 설계·Ok-Only·capability·logging            |
 | `docs/tauri-commands.md`                 | command 계약 공통 규칙 + 샘플                                  |
 | `docs/coding-rules.md`                   | 코드 작성 규칙                                                 |
+| `docs/e2e.md`                            | 실제 앱 확인 (내장 WebDriver, `pnpm dev:e2e`)                  |
 | `docs/optional/server-state.md`          | (도입 시) TanStack Query / Zustand / Zod                       |
 | `docs/optional/backend-http.md`          | (도입 시) reqwest HttpClient                                   |
 | `docs/optional/auth.md`                  | (도입 시) 인증·secure store                                    |
@@ -125,6 +127,8 @@ Tauri v2 + React + TypeScript + Tailwind v4 기반 데스크톱·모바일 앱 �
   | `esbenp.prettier-vscode`    | Prettier 포맷                    |
 
 - **워크스페이스 설정** (`.vscode/settings.json`) — Tailwind v4 의 `@theme` 등 unknown at-rule 경고를 끈다. 프로젝트 정합성 키만 담고 있어 개인(User) 설정은 건드리지 않는다.
+
+- 디버거 attach 설정(`launch.json`)은 두지 않는다. 실제 앱 확인은 `pnpm dev:e2e` + WebDriver 로 한다 (`docs/e2e.md`).
 
 > 다른 에디터를 쓴다면: ESLint·Prettier·Tailwind LSP·rust-analyzer 연동 플러그인을 각자 설치하고, CSS 검사기에서 unknown at-rule 경고를 끄면 동일하게 동작한다.
 

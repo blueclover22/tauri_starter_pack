@@ -14,7 +14,6 @@ pnpm-debug.log*
 
 # Editor
 .vscode/*
-!.vscode/launch.json
 !.vscode/tasks.json
 !.vscode/settings.json
 !.vscode/extensions.json

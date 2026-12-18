@@ -50,4 +50,21 @@ jobs:
           workspaces: src-tauri
       - run: cargo fmt --check
       - run: cargo clippy --all-targets -- -D warnings
+      # 인증 없는 WebDriver 서버(tauri-plugin-wdio-webdriver)는 e2e feature 전용 — 기본 그래프에 있으면 실패 (docs/e2e.md §5)
+      - name: Check e2e plugin excluded from default build
+        shell: bash
+        run: |
+          # 패키지가 없을 때만 "did not match any packages" 로 실패한다 — 다른 오류는 통과로 보지 않는다
+          if out="$(cargo tree -e normal -i tauri-plugin-wdio-webdriver 2>&1)"; then
+            echo "::error::tauri-plugin-wdio-webdriver is in the default dependency graph"
+            echo "$out"
+            exit 1
+          fi
+          if ! grep -q "did not match any packages" <<< "$out"; then
+            echo "::error::cargo tree failed unexpectedly"
+            echo "$out"
+            exit 1
+          fi
+      # 플러그인 갱신 시 컴파일 회귀 확인 (debug 프로필이라 compile_error! 에 걸리지 않는다)
+      - run: cargo clippy --all-targets --features e2e -- -D warnings
       - run: cargo test

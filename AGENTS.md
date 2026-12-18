@@ -30,7 +30,7 @@
 
 ### 4단계 — 검토·보고
 
-9. 구현을 마치면 전체를 검토한 뒤 사용자에게 경과를 보고한다.
+9. 구현을 마치면 전체를 검토한 뒤 사용자에게 경과를 보고한다. 화면·동작 변경은 `docs/e2e.md` 절차(`pnpm dev:e2e` + WebDriver)로 실제 앱에서 확인할 수 있다.
 
 ## 코딩 원칙 (요약)
 
@@ -51,6 +51,7 @@
 | 2   | [docs/tauri-guide.md](docs/tauri-guide.md)       | IPC wrapper·command 설계·Ok-Only·capability·logging |
 | 3   | [docs/tauri-commands.md](docs/tauri-commands.md) | command 계약 공통 규칙                              |
 | 4   | [docs/coding-rules.md](docs/coding-rules.md)     | 코드 작성 규칙                                      |
+| 5   | [docs/e2e.md](docs/e2e.md)                       | 실제 앱 확인 (내장 WebDriver)·운영 빌드 유입 차단   |
 
 기능 추가 시 필요한 것만 참조한다.
 

@@ -171,6 +171,8 @@ TanStack Query 도입 시 layer 가 `Component → Hook → Query/Mutation → A
 
 IPC mock 패턴 (vi.mock, mock helper 구성, hook 테스트 등) 상세는 `docs/optional/server-state.md §4`.
 
+실제 앱 화면 확인(내장 WebDriver, `pnpm dev:e2e`)은 [`e2e.md`](./e2e.md) 를 따른다. 테스트를 대체하지 않는다.
+
 ### Rust 테스트 배치
 
 | 대상                                                        | 위치                                                 |
