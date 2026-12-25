@@ -10,11 +10,16 @@ Tauri v2 + React + TypeScript + Tailwind v4 기반 데스크톱·모바일 앱 �
 1. 이 디렉토리를 새 프로젝트 위치로 복사한다.
 2. 기존 `.git/` 을 제거하고 `git init` 으로 새 저장소를 초기화한다.
    - `.github/`(CI 워크플로·Dependabot 설정)도 함께 제거한다. 스타터 팩 저장소 유지보수 전용이며, 신규 프로젝트는 CI·Dependabot 이 없는 상태로 시작한다. 필요해지면 프로젝트에 맞게 새로 구성한다.
-3. 프로젝트 식별자를 교체한다 (예제값 `tauri-starter-pack` / `com.example.tauristarterpack` 를 그대로 배포하지 않는다):
-   - `src-tauri/tauri.conf.json` — `productName`, `identifier`(번들 ID, 역-도메인 형식), `app.windows[].title`
-   - `package.json` — `name`
-   - `src-tauri/Cargo.toml` — `[package].name` (단, `[lib].name = "app_lib"` 는 `main.rs` 가 참조하므로 유지)
-   - `src-tauri/tauri.e2e.conf.json` — `identifier` 를 위 identifier + `.e2e` 로 (실제 앱 확인용 데이터 분리, `docs/e2e.md`)
+3. 프로젝트 이름·식별자를 교체한다 (예제값 `tauri-starter-pack` / `com.example.tauristarterpack` 를 그대로 배포하지 않는다):
+
+   ```sh
+   pnpm rename-project my-notes com.mycompany.mynotes "My Notes"   # 이름, 식별자, 창 제목(생략 시 이름)
+   ```
+
+   - 바뀌는 곳: `package.json`, `src-tauri/Cargo.toml`(`[package]`·`[[bin]]`)·`Cargo.lock`, `src-tauri/tauri.conf.json`(`productName`·`identifier`·창 제목), `src-tauri/tauri.e2e.conf.json`(식별자 + `.e2e`), `index.html`.
+   - 식별자는 앱 데이터 폴더 이름이 되므로 출시 후에는 바꾸지 않는다.
+   - `[lib].name = "app_lib"` 는 `main.rs` 가 참조하므로 바꾸지 않는다. 샘플 화면(`App.tsx`)의 제목은 화면을 구현할 때 교체한다.
+
 4. 만들려는 내용을 `.claude/design/init.md` 에 자유롭게 작성한다 (작성 예시: `.claude/design/example/ex_init.md`).
 5. 구현이 참고할 자료(이미지·API 명세·기존 코드 일부 등)가 있으면 `.claude/reference/` 하위에 둔다.
 6. AI 에이전트에게 "구현 시작" 을 지시하면 `AGENTS.md` 의 구동 순서에 따라 설계서 작성 → 구현이 진행된다.

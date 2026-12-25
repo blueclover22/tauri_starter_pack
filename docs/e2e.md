@@ -151,7 +151,7 @@ WebDriver 서버는 `127.0.0.1` 에만 열리지만 **인증이 없고**, 웹뷰
 
 ### 6.1 시작 시 필수
 
-- `tauri.e2e.conf.json` 의 `identifier` 를 본 identifier + `.e2e` 로 바꾼다(`README.md` "사용 방법" 3단계). 본 identifier 와 다르면 데이터 분리가 의도대로 되지 않는다.
+- `tauri.e2e.conf.json` 의 `identifier` 를 본 identifier + `.e2e` 로 바꾼다. `pnpm rename-project` 가 함께 처리한다(`README.md` "사용 방법" 3단계). 본 identifier 와 다르면 데이터 분리가 의도대로 되지 않는다.
 
 ### 6.2 프로젝트 성격에 맞게 정할 것
 

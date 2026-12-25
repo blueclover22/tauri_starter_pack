@@ -9,6 +9,7 @@
     "preview": "vite preview",
     "tauri": "tauri",
     "dev:e2e": "tauri dev --features e2e --config src-tauri/tauri.e2e.conf.json",
+    "rename-project": "node scripts/rename-project.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
