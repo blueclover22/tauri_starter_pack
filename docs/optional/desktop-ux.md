@@ -140,14 +140,14 @@ capability:
 
 ## 8. 안티패턴 · 경계 주의
 
-| 패턴                                           | 이유 / 올바른 방향                                                        |
-| :--------------------------------------------- | :------------------------------------------------------------------------ |
-| 데스크톱 전용 plugin 을 모바일에도 등록        | 빌드/런타임 오류 → tray·window-state·single-instance 는 `#[cfg(desktop)]` |
-| single-instance 를 나중에 등록                 | 2차 실행 인자·딥링크 유실 → **첫 plugin** 으로 등록                       |
-| opener 를 무제한 scope 로 허용                 | 임의 URL/경로 열기 → scope 로 허용 대상 제한                              |
-| "닫으면 트레이로" 를 기대하나 override 안 함   | 기본은 종료 → `CloseRequested` 에서 `hide()` 로 처리                      |
-| window-state plugin 과 수동 위치 저장 병행     | 이중 관리·충돌 → 한쪽만 사용                                              |
-| 트레이 메뉴 동작을 `on_menu_event` 밖에서 처리 | 이벤트 누락 → 핸들러 안에서 `event.id` 로 분기                            |
+| 패턴                                           | 이유 / 올바른 방향                                                           |
+| :--------------------------------------------- | :--------------------------------------------------------------------------- |
+| 데스크톱 전용 plugin 을 모바일에도 등록        | 빌드/런타임 오류 → tray·window-state·single-instance 는 `#[cfg(desktop)]`    |
+| single-instance 를 나중에 등록                 | 2차 실행 인자·딥링크 유실 → **첫 plugin** 으로 등록                          |
+| opener 를 무제한 scope 로 허용                 | 임의 URL/경로 열기 → scope 로 허용 대상 제한                                 |
+| "닫으면 트레이로" 를 기대하나 override 안 함   | 기본은 종료 → `CloseRequested` 에서 `api.prevent_close()` + `hide()` 로 처리 |
+| window-state plugin 과 수동 위치 저장 병행     | 이중 관리·충돌 → 한쪽만 사용                                                 |
+| 트레이 메뉴 동작을 `on_menu_event` 밖에서 처리 | 이벤트 누락 → 핸들러 안에서 `event.id` 로 분기                               |
 
 ---
 

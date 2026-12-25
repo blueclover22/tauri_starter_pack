@@ -7,7 +7,7 @@ compile_error!("`e2e` feature 는 `tauri dev`(debug) 에서만 쓸 수 있다 �
 mod features;
 mod shared;
 
-use tauri::{Manager, RunEvent, WindowEvent};
+use tauri::{Manager, RunEvent};
 
 use crate::shared::runtime::lifecycle;
 use crate::shared::store::state::AppState;
@@ -38,17 +38,11 @@ pub fn run() {
             lifecycle::run_boot(app).map_err(|e| format!("[{:?}] {}", e.stage, e.message))?;
             Ok(())
         })
-        .on_window_event(|window, event| {
-            if let WindowEvent::CloseRequested { .. } = event {
-                let app = window.app_handle();
-                if let Some(state) = app.try_state::<AppState>() {
-                    state.teardown.fire(app);
-                }
-            }
-        })
         .build(tauri::generate_context!())
         .expect("error while building tauri application");
 
+    // 정리는 앱이 실제로 끝날 때만 한다. 창 닫기 요청(CloseRequested)은 취소되거나
+    // 다른 창이 남아 있을 수 있어 정리 시점으로 쓰지 않는다.
     app.run(|app_handle, event| {
         if let RunEvent::Exit = event {
             if let Some(state) = app_handle.try_state::<AppState>() {

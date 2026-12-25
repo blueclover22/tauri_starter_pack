@@ -196,7 +196,7 @@ timeout·retry·config 값은 `config.rs` 에 두고, `Cargo.toml` 의 tokio fea
 
 ### Teardown
 
-`AppState.teardown: Arc<TeardownRegistry>` 에 도메인별 cleanup 을 등록한다. `fire()` 는 멱등이므로 `CloseRequested` / `RunEvent::Exit` 양쪽에서 호출해도 안전하다. `RunEvent::Exit` 까지 잡으려면 `Builder::build(ctx)?.run(closure)` 분리 패턴이 필요하다.
+`AppState.teardown: Arc<TeardownRegistry>` 에 도메인별 cleanup 을 등록한다. `fire()` 는 1회만 실행되며 `RunEvent::Exit` 에서만 호출한다. `CloseRequested` 에서는 호출하지 않는다 — 닫기가 취소되거나(트레이로 숨김) 다른 창이 남아 있으면 앱이 살아 있는데 DB 등 자원이 먼저 정리된다. `RunEvent::Exit` 를 잡으려면 `Builder::build(ctx)?.run(closure)` 분리 패턴이 필요하다.
 
 장기 실행 async task 는 `Arc<AtomicBool>` cancel 신호를 받고, teardown 훅에서 `store(true)` 로 종료 신호를 전달한다.
 

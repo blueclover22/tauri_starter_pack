@@ -76,7 +76,7 @@ impl TeardownRegistry {
         }
     }
 
-    /// 등록된 훅을 1회만 실행한다. CloseRequested / Exit 양쪽에서 호출해도 안전하다.
+    /// 등록된 훅을 1회만 실행한다. `RunEvent::Exit` 에서 호출한다.
     pub fn fire(&self, app: &AppHandle) {
         let mut fired = match self.fired.lock() {
             Ok(guard) => guard,
