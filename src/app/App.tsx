@@ -2,7 +2,7 @@ import { PingPanel } from "@/features/app";
 
 export function App() {
   return (
-    <div className="flex h-screen min-h-0 flex-col overflow-hidden">
+    <div className="safe-area flex h-screen min-h-0 flex-col overflow-hidden">
       <header className="shrink-0 border-b border-border px-6 py-4">
         <h1 className="text-xl font-bold">Tauri Starter Pack</h1>
         <p className="text-sm text-muted">React + TypeScript + Tailwind v4 + Tauri v2</p>

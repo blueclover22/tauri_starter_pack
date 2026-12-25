@@ -30,3 +30,9 @@ body {
     sans-serif;
   -webkit-font-smoothing: antialiased;
 }
+
+/* 모바일 노치·하단 바에 가려지지 않게 하는 여백 (데스크톱에서는 0) */
+@utility safe-area {
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+}

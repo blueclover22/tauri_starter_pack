@@ -136,6 +136,7 @@ TanStack Query 도입 시 layer 가 `Component → Hook → Query/Mutation → A
 ### Fullscreen Shell
 
 - 기본 화면 셸은 `h-screen + min-h-0 + overflow-hidden` 조합을 기준으로 한다.
+- 최상위 셸에는 `safe-area` utility(`globals.css`)를 붙인다. `index.html` 의 `viewport-fit=cover` 때문에 모바일에서는 이 여백이 없으면 노치·하단 바에 화면이 가려진다.
 - 상단 헤더, 하단 고정 패널은 `shrink-0` 로 둔다.
 - 목록·테이블처럼 데이터가 늘어나는 영역만 내부 스크롤(`overflow-y-auto`) 을 허용한다.
 
