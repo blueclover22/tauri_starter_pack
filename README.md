@@ -73,6 +73,7 @@ Tauri v2 + React + TypeScript + Tailwind v4 기반 데스크톱·모바일 앱 �
 ### 3. Linux (데스크톱)
 
 - WebKitGTK 등 시스템 의존성 설치 필요 — 배포판별 명령은 [Tauri v2 prerequisites](https://v2.tauri.app/start/prerequisites/) 참조.
+- 스타터 팩 CI 는 Windows·macOS 만 검증한다. Linux 를 지원하려면 프로젝트에서 직접 확인한다.
 
 ### 4. Android
 
