@@ -236,7 +236,7 @@ src-tauri/
 └── tauri.conf.json
 ```
 
-모바일 빌드 시 `gen/android/`, `gen/apple/` 이 추가 생성된다 (gitignore).
+모바일 빌드 시 `gen/android/`, `gen/apple/` 이 추가 생성된다. 커밋 대상이며 서명 키만 제외한다 (`docs/optional/mobile.md §3`).
 
 ### 7.6 workflows — cross-feature 오케스트레이션 (옵션)
 

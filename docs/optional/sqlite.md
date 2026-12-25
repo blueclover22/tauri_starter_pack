@@ -75,9 +75,11 @@ pub async fn connect(app: &AppHandle) -> Result<SqlitePool, DbError> {
     let dir = app.path().app_data_dir()?;
     std::fs::create_dir_all(&dir)?; // 최초 실행 시 앱 데이터 디렉토리가 없을 수 있음
     let path = dir.join("app.db");
-    let pool = SqlitePoolOptions::new()
-        .connect(&format!("sqlite://{}", path.display()))
-        .await?;
+    // sqlx 는 기본적으로 DB 파일을 만들지 않는다 — 최초 실행을 위해 create_if_missing 이 필요하다
+    let options = SqliteConnectOptions::new()
+        .filename(&path)
+        .create_if_missing(true);
+    let pool = SqlitePoolOptions::new().connect_with(options).await?;
     sqlx::migrate!("./migrations").run(&pool).await?;
     Ok(pool)
 }
@@ -108,6 +110,7 @@ DB 는 Rust service 에서만 접근하므로 SQL 관련 permission 추가는 **
 | 요청마다 pool 새로 생성                              | 연결 낭비·잠금 경합 → `AppState.db_pool` 공유 인스턴스 1개                                    |
 | migration 을 임의 시점·여러 곳에서 실행              | 스키마 drift → `ConnectDatabase` 단일 지점에서만                                              |
 | `app_data_dir` 미생성 상태로 connect                 | 최초 실행 시 파일 열기 실패 → `create_dir_all` 선행                                           |
+| `create_if_missing(true)` 없이 connect               | 최초 실행 시 DB 파일이 없어 연결 실패 → `SqliteConnectOptions` 로 지정                        |
 | `tauri-plugin-sql` 사용 (sqlx 직접 경로와 혼용 포함) | frontend 직접 접근 모델로 아키텍처 불일치, pool·migration 이중 관리 → `sqlx` 직접 경로만 사용 |
 | `db_pool.close()` 누락                               | 종료 시 커넥션 누수·WAL 미정리 → teardown 훅 등록                                             |
 | DB row 를 계약 타입처럼 그대로 반환                  | 스키마 변경이 Frontend 로 새어나감 → 도메인 model 로 매핑 후 반환                             |

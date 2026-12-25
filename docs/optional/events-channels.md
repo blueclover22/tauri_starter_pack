@@ -142,4 +142,4 @@ await invokeTauri("job_run", { onEvent: channel });
 | 4   | Frontend listener 가 `safeParse` 거친 후 cache 갱신                         | □    |
 | 5   | `useEffect` cleanup 에서 `unlisten()` 호출                                  | □    |
 | 6   | (Channel 사용 시) Frontend 에서 `new Channel<T>()` 생성 후 `onmessage` 등록 | □    |
-| 7   | capability 에 event permission 등록                                         | □    |
+| 7   | event permission 을 따로 추가하지 않음 (`core:default` 에 포함, §7)         | □    |
