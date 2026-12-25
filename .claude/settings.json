@@ -6,13 +6,24 @@
       "Bash(pnpm test:*)",
       "Bash(pnpm build:*)",
       "Bash(pnpm format:*)",
-      "Bash(pnpm tauri:*)",
+      "Bash(pnpm format:check)",
+      "Bash(pnpm tauri dev:*)",
+      "Bash(pnpm tauri build:*)",
       "Bash(pnpm dev:*)",
       "Bash(cargo check:*)",
       "Bash(cargo clippy:*)",
       "Bash(cargo test:*)",
       "Bash(cargo fmt:*)",
       "Bash(cargo build:*)"
+    ],
+    "deny": [
+      "Read(**/.env)",
+      "Read(**/.env.*)",
+      "Read(**/*.pem)",
+      "Read(**/*.key)",
+      "Read(**/*.jks)",
+      "Read(**/*.keystore)",
+      "Read(**/keystore.properties)"
     ]
   }
 }
