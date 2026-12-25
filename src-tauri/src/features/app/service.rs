@@ -6,10 +6,10 @@ use super::model::{PingInfo, PingRequest};
 /// 성공은 `Ok(PingInfo)`, 비즈니스 에러는 `Err(message)` 로 반환한다.
 /// command 계층이 이 message 에 에러 코드·retryable 을 부여해 `IpcResult::err` 로 포장한다(Ok-Only).
 pub fn ping(request: &PingRequest) -> Result<PingInfo, String> {
-    if let Some(note) = &request.note {
-        if note.chars().count() > MAX_NOTE_LEN {
-            return Err(format!("note 는 {MAX_NOTE_LEN}자를 넘을 수 없습니다."));
-        }
+    if let Some(note) = &request.note
+        && note.chars().count() > MAX_NOTE_LEN
+    {
+        return Err(format!("note 는 {MAX_NOTE_LEN}자를 넘을 수 없습니다."));
     }
 
     Ok(PingInfo {

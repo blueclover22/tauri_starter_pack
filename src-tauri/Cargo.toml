@@ -3,7 +3,7 @@ name = "tauri-starter-pack"
 version = "0.1.0"
 description = "Tauri v2 starter pack skeleton"
 authors = ["you"]
-edition = "2021"
+edition = "2024"
 rust-version = "1.92"
 
 # 모바일(iOS/Android) 빌드를 위해 cdylib/staticlib 필수.
@@ -44,6 +44,14 @@ default = []
 # 인증 없는 WebDriver 서버(127.0.0.1:4445)를 연다 — `pnpm dev:e2e` 전용. `tauri dev` 밖에서 켜면 lib.rs 의 compile_error! 로 실패
 e2e = ["dep:tauri-plugin-wdio-webdriver"]
 
-# 테스트 빌드는 panic backtrace 에 필요한 줄 정보만 남겨 링크 입력을 줄인다.
-[profile.test]
+# 디버그 정보를 줄여 링크 메모리와 빌드 시간을 아낀다. test 프로필도 dev 설정을 물려받는다.
+# 앱 코드는 backtrace 용 줄 정보만 남기고 의존성은 모두 뺀다. 디버거를 붙일 때만 두 값을 true 로 바꾼다.
+[profile.dev]
 debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
+
+# 배포 파일에서 심볼을 제거해 크기를 줄인다. panic = "abort" 는 패닉 하나로 앱 전체가 종료되므로 쓰지 않는다.
+[profile.release]
+strip = true

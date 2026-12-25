@@ -2,7 +2,9 @@
 // `dev` 는 tauri-build 가 정의하는 cfg 로 `tauri build`(--debug 포함, 번들 생성 경로)에서는 꺼진다.
 // release 프로필과 `tauri build --debug` 를 모두 막고 `tauri dev`·cargo 테스트만 허용한다.
 #[cfg(all(feature = "e2e", not(all(dev, debug_assertions))))]
-compile_error!("`e2e` feature 는 `tauri dev`(debug) 에서만 쓸 수 있다 — release·`tauri build` 금지 (docs/e2e.md §2)");
+compile_error!(
+    "`e2e` feature 는 `tauri dev`(debug) 에서만 쓸 수 있다 — release·`tauri build` 금지 (docs/e2e.md §2)"
+);
 
 mod features;
 mod shared;
@@ -44,10 +46,10 @@ pub fn run() {
     // 정리는 앱이 실제로 끝날 때만 한다. 창 닫기 요청(CloseRequested)은 취소되거나
     // 다른 창이 남아 있을 수 있어 정리 시점으로 쓰지 않는다.
     app.run(|app_handle, event| {
-        if let RunEvent::Exit = event {
-            if let Some(state) = app_handle.try_state::<AppState>() {
-                state.teardown.fire(app_handle);
-            }
+        if let RunEvent::Exit = event
+            && let Some(state) = app_handle.try_state::<AppState>()
+        {
+            state.teardown.fire(app_handle);
         }
     });
 }
