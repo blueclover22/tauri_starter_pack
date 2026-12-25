@@ -179,6 +179,8 @@ export default [
           paths: [
             {
               name: "@tauri-apps/api/core",
+              // invoke 만 막는다 — Channel 등 다른 export 는 직접 import 한다
+              importNames: ["invoke"],
               message: "invoke 는 @/shared/lib/tauri/invoke 의 invokeTauri 를 사용한다.",
             },
           ],
