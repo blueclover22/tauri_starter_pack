@@ -182,8 +182,7 @@ WebDriver 서버는 `127.0.0.1` 에만 열리지만 **인증이 없고**, 웹뷰
 
 ## 7. 플러그인 버전
 
-- 현재 `=2.0.0-next.2`(프리릴리스)로 **정확 고정**한다. 안정판 1.x(1.5.1)는 Linux 의존성이 gtk 0.18 / webkit2gtk 2.0 라인이라 tauri 2.13(gtk 0.19 / webkit2gtk 3.1)과 한 그래프에 공존할 수 없다(`links` 충돌 → lock 이 tauri 를 2.11 로 내린다).
-- 안정판 `2.0.0` 이 나오면 `~2.0` 으로 교체한다.
+- 현재 `~2.0`(2.0.x 패치만 허용)으로 고정한다. 1.x(1.5.1)는 Linux 의존성이 gtk 0.18 / webkit2gtk 2.0 라인이라 tauri 2.13(gtk 0.19 / webkit2gtk 3.1)과 한 그래프에 공존할 수 없다(`links` 충돌 → lock 이 tauri 를 2.11 로 내린다).
 - 버전을 바꿀 때 확인:
   1. `Cargo.lock` diff 에서 기존 패키지 버전이 바뀌지 않았는지(특히 tauri·gtk 계열). 새 의존성만 추가하려면 `cargo update --manifest-path src-tauri/Cargo.toml --workspace` 를 쓴다.
   2. `cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets --features e2e -- -D warnings` 통과.
@@ -210,4 +209,4 @@ WebDriver 서버는 `127.0.0.1` 에만 열리지만 **인증이 없고**, 웹뷰
 
 **미확인**
 
-- 동작 확인은 Windows(WebView2, `next.1`)와 macOS(WKWebView, `next.2`)에서 했다. Linux 는 플러그인이 지원을 선언하지만 실기 확인 전이다 — 처음 쓰는 프로젝트가 §7 확인 4번으로 검증한다.
+- 동작 확인은 Windows(WebView2, `2.0.0`)와 macOS(WKWebView, `next.2`)에서 했다. Linux 는 플러그인이 지원을 선언하지만 실기 확인 전이다 — 처음 쓰는 프로젝트가 §7 확인 4번으로 검증한다.
